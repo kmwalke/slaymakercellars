@@ -20,7 +20,7 @@ module Admin
         if @user.save
           format.html { redirect_to admin_users_path, notice: 'User was successfully created.' }
         else
-          format.html { render :new }
+          format.html { render :new, status: :unprocessable_content }
         end
       end
     end
@@ -30,7 +30,7 @@ module Admin
         if @user.update(user_params)
           format.html { redirect_to admin_users_path, notice: 'User was successfully updated.' }
         else
-          format.html { render :edit }
+          format.html { render :edit, status: :unprocessable_content }
         end
       end
     end
