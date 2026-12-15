@@ -2,7 +2,7 @@ module Admin
   class ProductsController < ApplicationController
     before_action :set_product, only: [:edit, :update, :destroy]
     before_action :must_be_admin
-    after_action :sync_to_xero, only: [:update, :create]
+    # after_action :sync_to_xero, only: [:update, :create]
 
     def index
       @products = Product.order(:category, :name)
@@ -62,8 +62,8 @@ module Admin
       )
     end
 
-    def sync_to_xero
-      super(@product, Xero::Item)
-    end
+    # def sync_to_xero
+    #   super(@product, Xero::Item)
+    # end
   end
 end

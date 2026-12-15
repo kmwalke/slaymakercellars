@@ -31,14 +31,8 @@
   </div>
 
   <div class="field">
-    <%= form.label :town_name, 'Town' %>
-    <%= form.text_field :town_name, list: 'towns' %>
-
-    <datalist id="towns">
-      <% Town.all.each do |town| %>
-        <option value="<%= town.name %>">
-      <% end %>
-    </datalist>
+    <%= form.label :town %>
+    <%= form.collection_select :town_id, Town.order(:name), :id, :name, include_blank: true %>
   </div>
 
   <div class="field">

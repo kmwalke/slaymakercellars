@@ -2,7 +2,7 @@ module Admin
   class ContactsController < ApplicationController
     before_action :set_contact, only: [:edit, :update, :destroy, :undestroy, :repeat_last_order]
     before_action :must_be_admin
-    after_action :sync_to_xero, only: [:update, :create]
+    # after_action :sync_to_xero, only: [:update, :create]
 
     def index
       @show, @contacts, @title = Contact.display(params[:show], params[:search], sort_by, sort_direction)
@@ -23,7 +23,7 @@ module Admin
         if @contact.save
           format.html { redirect_to admin_contacts_path, notice: 'Contact was successfully created.' }
         else
-          format.html { render :new }
+          format.html { render :new, status: :unprocessable_content }
         end
       end
     end
@@ -78,15 +78,15 @@ module Admin
                   :paperless_billing,
                   :pickup_check,
                   :sales_rep_name,
-                  :town_name,
+                  :town_id,
                   :unit_number,
                   :url]
       )
     end
 
-    def sync_to_xero
-      super(@contact, Xero::Contact)
-    end
+    # def sync_to_xero
+      # super(@contact, Xero::Contact)
+    # end
 
     def sort_by
       return 'contacts.name' if params[:sort].blank?
