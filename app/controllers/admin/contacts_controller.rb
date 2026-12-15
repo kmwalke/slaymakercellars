@@ -23,7 +23,7 @@ module Admin
         if @contact.save
           format.html { redirect_to admin_contacts_path, notice: 'Contact was successfully created.' }
         else
-          format.html { render :new }
+          format.html { render :new, status: :unprocessable_content }
         end
       end
     end
@@ -78,7 +78,7 @@ module Admin
                   :paperless_billing,
                   :pickup_check,
                   :sales_rep_name,
-                  :town_name,
+                  :town_id,
                   :unit_number,
                   :url]
       )
