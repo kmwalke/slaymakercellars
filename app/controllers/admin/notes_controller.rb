@@ -15,7 +15,7 @@ module Admin
       if @note.save
         redirect_to edit_admin_contact_path(@note.contact_id)
       else
-        format.html { render action: 'new' }
+        format.html { render action: 'new', status: :unprocessable_content  }
       end
     end
 

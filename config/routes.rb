@@ -24,6 +24,7 @@ Rails.application.routes.draw do
     post 'delivery_route', to: 'delivery_route#show'
     resources :contacts do
       member do
+        get :show, to: 'destroy'
         get :undestroy
         get :repeat_last_order
       end

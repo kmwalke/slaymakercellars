@@ -33,7 +33,7 @@ module Admin
         if @contact.update(contact_params)
           format.html { redirect_to admin_contacts_path, notice: 'Contact was successfully updated.' }
         else
-          format.html { render :edit }
+          format.html { render :edit, status: :unprocessable_content }
         end
       end
     end

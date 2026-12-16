@@ -22,7 +22,7 @@ module Admin
         if @town.save
           format.html { redirect_to admin_towns_path, notice: 'Town was successfully created.' }
         else
-          format.html { render :new }
+          format.html { render :new, status: :unprocessable_content }
         end
       end
     end
@@ -32,7 +32,7 @@ module Admin
         if @town.update(town_params)
           format.html { redirect_to admin_towns_path, notice: 'Town was successfully updated.' }
         else
-          format.html { render :edit }
+          format.html { render :edit, status: :unprocessable_content }
         end
       end
     end

@@ -22,7 +22,7 @@ module Admin
         if @sales_rep.save
           format.html { redirect_to admin_sales_reps_path, notice: 'SalesRep was successfully created.' }
         else
-          format.html { render :new }
+          format.html { render :new, status: :unprocessable_content }
         end
       end
     end
@@ -32,7 +32,7 @@ module Admin
         if @sales_rep.update(sales_rep_params)
           format.html { redirect_to admin_sales_reps_path, notice: 'SalesRep was successfully updated.' }
         else
-          format.html { render :edit }
+          format.html { render :edit, status: :unprocessable_content }
         end
       end
     end
