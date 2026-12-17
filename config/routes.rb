@@ -42,7 +42,11 @@ Rails.application.routes.draw do
         get 'invoice'
       end
     end
-    resources :products
+    resources :products do
+      member do
+        get :show, to: 'destroy'
+      end
+    end
     resources :sales_reps
     resources :states
     resources :towns
